@@ -61,13 +61,39 @@ def determinant(matrix):
 
 
 # Часть 2. Решение СЛАУ методом Крамера.
-def solve_cramer(matrix, rhs, tol=1e-10):
+def solve_cramer(matrix, rhs, tol = 1e-10):
     """A(n,n), b(n) как списки -> список решения по правилу Крамера.
 
     При abs(det(A)) <= tol выбросить ValueError (нет единственного
     надёжно вычислимого решения по учебному критерию). tol >= 0.
     """
-    raise NotImplementedError
+    n = len(matrix)
+    if n == 0:
+        raise ValueError("Пустая матрица")
+    for row in matrix:
+        if len(row) != n:
+            raise ValueError("Матрица должна быть квадратной")
+    if len(rhs) != n:
+        raise ValueError("Неправильный размер вектора")
+    if tol < 0:
+        raise ValueError("tol должен быть неотрицательным")
+
+    det = determinant(matrix)
+    if abs(det) <= tol:
+        raise ValueError("Определитель равен нулю")
+    answer = []
+    for i in range(n):
+        new_matrix = []
+        for row in matrix:
+            new_row = []
+            for x in row:
+                new_row.append(float(x))
+            new_matrix.append(new_row)
+        for j in range(n):
+            new_matrix[j][i] = rhs[j]
+        x = determinant(new_matrix) / det
+        answer.append(x)
+    return answer
 
 
 # Задание 2А. Смена базиса; используйте списки и свой solve_cramer.
@@ -78,7 +104,7 @@ def change_coordinates(vector, basis):
     Использовать solve_cramer с его стандартным tol и ValueError.
     Входы не изменять; обратную матрицу не вычислять.
     """
-    raise NotImplementedError
+
 
 
 # Раздел III. TF-IDF и косинусный поиск.
