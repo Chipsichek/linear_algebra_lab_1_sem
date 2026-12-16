@@ -20,7 +20,44 @@ def determinant(matrix):
     ведущего элемента в столбце. Вход не изменять. Нулевой pivot -> 0.
     Не использовать np.linalg, рекурсивный перебор перестановок или миноров.
     """
-    raise NotImplementedError
+    n = len(matrix)
+    if n == 0:
+        raise ValueError("Пустая матрица")
+    for row in matrix:
+        if len(row) != n:
+            raise ValueError("Матрица должна быть квадратной")
+
+    a = []
+    for row in matrix:
+        new_row = []
+        for x in row:
+            new_row.append(float(x))
+        a.append(new_row)
+
+    sign = 1
+    for i in range(n):
+        max_row = i
+        for j in range(i + 1, n):
+            if abs(a[j][i]) > abs(a[max_row][i]):
+                max_row = j
+        if a[max_row][i] == 0:
+            return 0.0
+
+        if max_row != i:
+            temp = a[i]
+            a[i] = a[max_row]
+            a[max_row] = temp
+            sign = sign * (-1)
+
+        for j in range(i + 1, n):
+            k = a[j][i] / a[i][i]
+            for m in range(i, n):
+                a[j][m] = a[j][m] - k * a[i][m]
+
+    result = sign
+    for i in range(n):
+        result = result * a[i][i]
+    return float(result)
 
 
 # Часть 2. Решение СЛАУ методом Крамера.
