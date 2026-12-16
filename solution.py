@@ -104,7 +104,7 @@ def change_coordinates(vector, basis):
     Использовать solve_cramer с его стандартным tol и ValueError.
     Входы не изменять; обратную матрицу не вычислять.
     """
-
+    return solve_cramer(basis, vector)
 
 
 # Раздел III. TF-IDF и косинусный поиск.
